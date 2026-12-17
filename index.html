@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Private Library — Perpustakaan Pribadi Khusus Buku</title>
+<meta name="description" content="Private Library — perpustakaan pribadi khusus buku karya Muhammad Yudya Ananda Hasibuan. Sampul & PDF asli tiap buku: Seri Manusia (Kata, Otak, Data, Jiwa, Waktu), esai reflektif, dan kajian.">
+<meta property="og:title" content="Private Library">
+<meta property="og:description" content="Rak buku pribadi: 10 buku dengan sampul & PDF asli versi terbaru, Seri Manusia dalam rak 3D.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600;1,700&family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<style>
+:root{--navy:#0A1A2F;--navy2:#12233d;--cream:#F3EEE1;--cream2:#EAE2CE;--paper:#F8F4E8;--gold:#B9822E;--gold2:#D9A441;--teal:#1E7A72;--teal-dark:#145A54;--coral:#E4572E;--plum:#74324E;--ink:#0E1B2C;--muted:#6B6558;--line:rgba(10,26,47,.18);--night:#1E1A3D;--lav:#A79BEB;--salmon:#FF7E67;--hl:#F7DC6F;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}button,input{font:inherit}button,[role="button"]{min-height:44px}::selection{background:var(--coral);color:#fff}
+header{position:sticky;top:0;z-index:40;background:rgba(243,238,225,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;font-size:18px;text-decoration:none;white-space:nowrap}
+.logo i{width:11px;height:11px;border-radius:50%;background:var(--coral);display:inline-block;flex:none;box-shadow:0 0 0 2px var(--cream),0 0 0 3.5px var(--coral)}
+.logo span{font-weight:500;opacity:.75}
+.searchbar{flex:1;min-width:200px;max-width:420px;margin-left:auto;position:relative}
+.searchbar input{width:100%;padding:12px 16px 12px 42px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;font-size:14px;outline:none}
+.searchbar input:focus{box-shadow:0 0 0 3px rgba(201,151,63,.35)}
+.searchbar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6}
+nav.mainnav{display:flex;gap:4px;flex-wrap:wrap}
+nav.mainnav a{text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav.mainnav a:hover{background:var(--navy);color:var(--cream)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--cream)}
+.hero-inner{position:relative;max-width:1240px;margin:0 auto;padding:48px 20px 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.eyebrow{font-family:"JetBrains Mono",monospace;color:var(--coral);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.hero h1{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(46px,7.6vw,96px);line-height:.94;letter-spacing:.01em;color:var(--navy);margin:16px 0 18px}
+.hero h1 em{font-style:italic;font-weight:600}
+.hero-sub{font-size:18px;line-height:1.55;font-weight:600;max-width:480px}.hero-sub b{color:var(--navy)}.hero-sub i{font-family:"EB Garamond",serif;font-size:20px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid var(--navy);cursor:pointer;min-height:48px;background:transparent}
+.btn-coral{background:var(--coral);border-color:var(--coral);color:#fff}.btn-navy{background:var(--navy);color:var(--cream)}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px}
+.hero-stats div b{font-family:"Playfair Display",serif;font-size:26px;display:block;color:var(--navy)}
+.hero-stats div span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hero-3d-wrap{position:relative;background:radial-gradient(120% 120% at 20% 0%,#1a365f 0%,var(--navy) 55%,#060d1a 100%);border-radius:24px;overflow:hidden;min-height:460px;box-shadow:0 24px 50px rgba(11,21,38,.28);border:1px solid rgba(201,151,63,.35)}
+.hero-3d-wrap canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.hero-3d-label{position:absolute;left:16px;top:14px;z-index:3;color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;background:rgba(0,0,0,.35);padding:7px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.hero-3d-hint{position:absolute;right:14px;bottom:14px;z-index:3;background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;padding:9px 12px;border-radius:999px}
+.hero-fallback{position:absolute;inset:0;display:none;padding:28px;gap:16px;align-items:center;justify-content:center}
+.hero-3d-wrap.no-webgl .hero-fallback{display:flex}.hero-3d-wrap.no-webgl canvas{display:none}
+.cover-img{display:block;width:100%;aspect-ratio:1049/1489;object-fit:cover;background:#EAE2CE;border:1px solid rgba(10,26,47,.2)}
+
+
+
+
+
+
+
+.marquee{background:var(--navy);color:var(--cream);overflow:hidden;padding:13px 0;border-block:2px solid var(--gold)}
+.marquee-track{display:flex;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite;font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.14em;font-size:13px}
+.marquee-track span{padding:0 18px}@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:60px 0 8px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(32px,5vw,52px);margin:0;color:var(--navy);line-height:1}
+.sec-head h2 .num{color:var(--coral)}.sec-head p{color:var(--muted);font-weight:600;margin:0}
+.seri-shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start}
+.seri-item{cursor:pointer;background:none;border:none;text-align:left;padding:0}
+.seri-item:nth-child(2){margin-top:34px}.seri-item:nth-child(4){margin-top:22px}.seri-item:nth-child(5){margin-top:10px}
+.seri-item .cover-img{transition:transform .2s,box-shadow .2s;box-shadow:0 14px 28px rgba(10,26,47,.18)}
+.seri-item:hover .cover-img{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 22px 36px rgba(10,26,47,.26)}
+.seri-meta{margin-top:12px;font-weight:800;font-size:15px}.seri-meta span{color:var(--muted);font-weight:600;font-size:13px;display:block;margin-top:2px}
+.shelf3d{background:var(--navy);border-radius:24px;overflow:hidden;position:relative;border:1px solid rgba(201,151,63,.4)}
+.shelf3d canvas{width:100%;height:420px;display:block;cursor:grab;touch-action:none}
+.shelf3d canvas:active{cursor:grabbing}
+.shelf3d-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:14px 16px;background:#0e1e36;color:var(--cream)}
+.shelf3d-bar b{font-family:"Playfair Display",serif;font-size:18px}.shelf3d-bar span{opacity:.8;font-size:13px}
+.shelf3d-fallback{display:none;padding:22px;color:#fff}.shelf3d.no-webgl canvas{display:none}.shelf3d.no-webgl .shelf3d-fallback{display:block}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--navy);background:transparent;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px}
+.chip.active{background:var(--navy);color:var(--cream)}.chip.coral.active{background:var(--coral);border-color:var(--coral)}
+.sortsel{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.sortsel select{padding:10px 12px;border-radius:999px;border:1.5px solid var(--navy);background:transparent;font-weight:700;min-height:44px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(11,21,38,.16)}
+.card-cover{padding:22px 16px 18px;display:flex;justify-content:center;border-bottom:1px solid var(--line)}
+.card-cover .cover-img{width:168px;flex:0 0 168px;box-shadow:0 14px 26px rgba(5,10,20,.35)}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-cat{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.12em;color:var(--teal-dark);font-weight:700;text-transform:uppercase}
+.card h3{margin:0;font-family:"Playfair Display",serif;font-weight:800;font-size:20px;line-height:1.15;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.55;flex:1}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;font-weight:800;gap:8px;flex-wrap:wrap}
+.pill{font-size:11px;padding:5px 10px;border-radius:999px;font-weight:800}.pill.done{background:#dff2ec;color:var(--teal-dark)}.pill.pilot{background:#fdf0d3;color:#7a5410}
+.link-arrow{color:var(--coral)}.empty{display:none;text-align:center;padding:44px 20px;border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted);font-weight:600}.empty.show{display:block}
+.list-rows{display:flex;flex-direction:column}
+.row-item{display:flex;gap:16px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;text-align:left;width:100%}
+.row-thumb{width:54px;height:77px;flex:none}
+.row-thumb img{width:100%;height:100%;object-fit:cover;display:block;border:1px solid rgba(10,26,47,.25);box-shadow:0 6px 14px rgba(10,26,47,.22)}
+.row-item h3{margin:0 0 4px;font-size:17px}.row-arrow{margin-left:auto;color:var(--coral);font-weight:800;white-space:nowrap}
+.quote{background:var(--navy);color:var(--cream);border-radius:22px;padding:34px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:36px}
+.quote blockquote{margin:0;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(22px,3.4vw,32px);max-width:720px;line-height:1.35}
+.quote cite{display:block;font-style:normal;font-size:14px;opacity:.75;margin-top:12px;font-family:"Plus Jakarta Sans",sans-serif}
+.btn-light{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.about-card{background:var(--navy);color:var(--cream);border-radius:20px;padding:30px}
+.about-card .mono{font-family:"JetBrains Mono",monospace;color:var(--gold2);font-size:11px;letter-spacing:.14em}
+.about-card h3{font-family:"Playfair Display",serif;font-size:30px;margin:12px 0}.about-card p{line-height:1.7;opacity:.88}
+.about-list{display:grid;gap:14px}.about-list article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.about-list h4{margin:0 0 6px;font-family:"Playfair Display",serif;font-size:19px;color:var(--navy)}.about-list p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px}
+footer{margin-top:70px;border-top:2px solid var(--gold);padding:28px 0 90px}
+.footer-inner{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{color:var(--muted);font-size:13.5px;line-height:1.6;max-width:380px}footer nav{display:flex;gap:14px;flex-wrap:wrap}footer nav a{font-weight:700;text-decoration:none;font-size:14px;padding:8px 4px;min-height:36px;display:inline-flex;align-items:center}
+.bottomnav{display:none}
+.modal-overlay{position:fixed;inset:0;background:rgba(11,21,38,.72);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}.modal{background:var(--cream);width:min(920px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;position:relative}
+@media(min-width:700px){.modal-overlay{align-items:center;padding:24px}.modal{border-radius:24px}}
+.modal-close{position:sticky;top:14px;margin-left:calc(100% - 58px);z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:20px;cursor:pointer}
+.modal-grid{display:grid;grid-template-columns:280px 1fr;gap:28px;padding:0 32px 34px;margin-top:-30px}
+.modal-cover .cover-img{box-shadow:0 20px 36px rgba(10,26,47,.3)}
+.modal h2{font-family:"Playfair Display",serif;font-size:clamp(30px,5vw,44px);margin:4px 0 8px;color:var(--navy);line-height:1}
+.modal{--book-accent:#B9822E;--book-spine:#0A1A2F;border-top:7px solid var(--book-accent)}
+.modal .tagline{font-family:"EB Garamond",serif;font-style:italic;font-size:21px;color:var(--book-accent)}
+.modal .syn{line-height:1.75;color:#333;margin:16px 0}
+.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.meta div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.meta b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.meta span{font-weight:800}
+.note{font-size:13px;color:var(--muted);line-height:1.6;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.seri-shelf{grid-template-columns:repeat(3,1fr)}.seri-item:nth-child(n){margin-top:0}}
+@media(max-width:760px){.header-inner{padding:12px 16px}.searchbar{order:3;max-width:none;flex-basis:100%;margin-left:0}nav.mainnav{display:none}.hero-inner{grid-template-columns:1fr;padding-top:32px}.hero-3d-wrap{min-height:340px}.shelf3d canvas{height:340px}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.seri-shelf{grid-template-columns:repeat(2,1fr);gap:16px}.about{grid-template-columns:1fr}.modal-grid{grid-template-columns:1fr;padding:0 20px 28px}.modal-cover{max-width:200px}.sortsel{margin-left:0}.bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy);padding:8px 8px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));justify-content:space-around}.bottomnav a{color:var(--cream);text-decoration:none;font-size:12px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;min-height:48px;justify-content:center}.bottomnav a span{font-size:17px}body{padding-bottom:76px}.quote{padding:26px}}
+.read-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.btn-read{background:var(--book-accent,var(--coral));border-color:var(--book-accent,var(--coral));color:#fff}
+.pdfviewer{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;background:#0A1A2F;color:#F3EEE1}
+.pdfviewer.open{display:flex}
+.pdfviewer:fullscreen{background:#0A1A2F}
+.pdf-top{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0A1A2F;border-bottom:1px solid rgba(243,238,225,.18);flex-wrap:wrap}
+.pdf-top b{font-family:"Playfair Display",serif;font-size:17px}
+.pdf-meta{font-size:12.5px;opacity:.75;font-weight:700}
+.rbtn{border:1.5px solid currentColor;background:transparent;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;cursor:pointer;min-height:40px;color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.rbtn:hover{background:rgba(247,240,225,.12)}
+.pdf-body{flex:1;position:relative;background:#232f47;min-height:0}
+.pdf-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.pdf-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;color:#F3EEE1;padding:24px;text-align:center;line-height:1.6}
+.pdf-foot{padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));font-size:12.5px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;background:#0A1A2F;border-top:1px solid rgba(243,238,225,.18)}
+.pdf-foot span{opacity:.8}
+.pdf-foot a{color:var(--gold2);font-weight:800}
+@media(max-width:420px){.card-cover .cover-img{width:118px;flex-basis:118px}.card h3{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="logo" href="#atas"><i></i>PRIVATE <span>LIBRARY</span></a>
+<div class="searchbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="searchInput" type="search" placeholder="Cari judul buku, tema, bab…" aria-label="Cari buku"></div>
+<nav class="mainnav" aria-label="Navigasi utama"><a href="#rak">Rak Buku</a><a href="#seri">Seri Manusia</a><a href="#rak3d">Rak 3D</a><a href="#tentang">Tentang</a></nav>
+</div></header>
+
+<main id="atas">
+<div class="hero"><div class="hero-inner">
+<div>
+<div class="eyebrow">Perpustakaan Pribadi · Khusus Buku · 2026</div>
+<h1>PRIVATE<br><em>LIBRARY</em></h1>
+<p class="hero-sub"><b>Sepuluh buku. Sampul aslinya, PDF aslinya.</b><br>Rak ini memakai bahasa desain buku-bukunya sendiri: krem–navy Seri Manusia dengan titik koral Ara, malam ungu <i>Untuk Apa Kita Hidup Hari Ini?</i>, Editorial Malam <i>Kepala Penuh, Hidup Kosong</i>, navy–emas <i>Seni Berkuasa</i>, dan krem–navy <i>Benang Merah</i> dengan satu benang merah mengikat dua siluet.</p>
+<div class="hero-actions"><a class="btn btn-coral" href="#rak">Masuk rak buku →</a><button class="btn btn-navy" id="randomBtn" type="button">Acak buku</button><a class="btn" href="#rak3d">Lihat Rak 3D</a></div>
+<div class="hero-stats"><div><b>10</b><span>Buku</span></div><div><b>1.412</b><span>Halaman</span></div><div><b>5/5</b><span>Seri Tamat</span></div><div><b>3D</b><span>Rak Interaktif</span></div></div>
+<p style="color:var(--muted);font-size:13px;line-height:1.6;max-width:440px">Buku-buku 3D di kanan memakai sampul asli dari PDF-nya. Gerakkan pointer untuk memiringkannya; di Rak 3D, geser untuk memutar rak Seri Manusia.</p>
+</div>
+<div class="hero-3d-wrap" id="hero3dWrap">
+<div class="hero-3d-label">● LIVE 3D — BUKU MELAYANG</div>
+<canvas id="heroCanvas" aria-label="Buku-buku 3D melayang yang mengikuti gerakan pointer"></canvas>
+<div class="hero-3d-hint">Geser pointer untuk memutar ↗</div>
+<div class="hero-fallback" id="heroFallback"></div>
+</div>
+</div></div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<section id="seri" class="wrap">
+<div class="sec-head"><h2><span class="num">01—05</span> Seri Manusia</h2><p>tamat berlima · sampul asli · klik untuk detail</p></div>
+<div class="seri-shelf" id="seriShelf"></div>
+</section>
+
+<section id="rak3d" class="wrap">
+<div class="sec-head"><h2>Rak <span class="num">3D</span> Seri Manusia</h2><p>geser / seret untuk memutar · klik tombol di bawah untuk detail</p></div>
+<div class="shelf3d" id="shelf3dWrap">
+<canvas id="shelfCanvas" aria-label="Rak buku 3D Seri Manusia yang bisa diputar dengan menggeser"></canvas>
+<div class="shelf3d-fallback">Rak 3D tidak tersedia di perangkat ini — gunakan rak 2D Seri Manusia di atas untuk membuka detail tiap buku.</div>
+<div class="shelf3d-bar"><div><b>Putar raknya, pilih bukunya</b><br><span>Kata · Otak · Data · Jiwa · Waktu — sampul asli dari PDF-nya menjadi tekstur buku 3D ini.</span></div><div style="display:flex;gap:8px;flex-wrap:wrap" id="shelfBtns"></div></div>
+</div>
+</section>
+
+<section id="rak" class="wrap">
+<div class="sec-head"><h2>Rak <span class="num">Buku</span></h2><p id="resultCount">Menampilkan semua buku</p></div>
+<div class="controls">
+<div class="chips" id="filterChips" role="group" aria-label="Filter kategori">
+<button class="chip active" data-filter="semua" type="button">Semua</button>
+<button class="chip" data-filter="seri" type="button">Seri Manusia</button>
+<button class="chip" data-filter="esai" type="button">Esai</button>
+<button class="chip" data-filter="kajian" type="button">Kajian</button>
+<button class="chip coral" data-filter="segera" type="button">Segera / Pilot</button>
+</div>
+<label class="sortsel">Urut <select id="sortSel" aria-label="Urutkan buku"><option value="unggulan">Unggulan</option><option value="judul">Judul A–Z</option><option value="halaman">Halaman terbanyak</option><option value="terbaru">Seri / urutan</option></select></label>
+</div>
+<div class="grid" id="workGrid"></div>
+<div class="empty" id="emptyState">Tidak ada buku yang cocok. Coba kata kunci atau filter lain.</div>
+</section>
+
+<section class="wrap">
+<div class="sec-head" style="margin-bottom:8px"><h2 style="font-size:38px">Buku lain di rak</h2></div>
+<div class="list-rows" id="otherList"></div>
+<div class="quote"><div><blockquote>“Menulis supaya hidup tidak dipilihkan orang lain.”</blockquote><cite>Muhammad Yudya Ananda Hasibuan — penulis buku kajian populer & seri cerita-kajian.</cite></div><a class="btn btn-light" href="#tentang">Tentang Yuda</a></div>
+</section>
+
+<section id="tentang" class="wrap">
+<div class="sec-head"><h2>Tentang <span class="num">Penulis</span></h2><p>Muhammad Yudya Ananda Hasibuan</p></div>
+<div class="about">
+<div class="about-card"><div class="mono">PENULIS BUKU</div><h3>Halo, aku Yuda.</h3><p>Penulis Indonesia untuk buku kajian populer dan seri cerita-kajian yang berusaha dekat dengan pembaca muda: jujur, bisa dirasakan, dan tidak menggurui.</p><p>Private Library ini khusus buku — semua bukuku kusimpan dalam satu rak yang bisa dibuka kapan saja, dengan sampul asli tiap buku dan rak 3D untuk Seri Manusia.</p></div>
+<div class="about-list">
+<article><h4>Seri Manusia — tamat berlima</h4><p>Kata, Otak, Data, Jiwa, dan Waktu. Satu seri, lima pertanyaan tentang menjadi manusia: dari kata yang kita ucapkan, ingatan yang membentuk kita, data yang membaca kita, jiwa yang pulang, sampai waktu yang tersisa.</p></article>
+<article><h4>Buku-buku lepas</h4><p><i>Untuk Apa Kita Hidup Hari Ini?</i> dan <i>Kepala Penuh, Hidup Kosong</i> adalah esai reflektif tentang arti hidup dan merebut kembali perhatian. <i>Benang Merah</i> membahas red string theory — pertemuan lima detik hari ini yang ternyata terikat ke masa depan. <i>Seni Berkuasa</i> merangkum 48 hukum tak tertulis. <i>Kata yang Mengendalikan</i> sedang berjalan — pilot 45 halaman selesai, tentang retorika dan manipulasi kata.</p></article>
+<article><h4>Kenapa khusus buku?</h4><p>Rak ini difokuskan sebagai perpustakaan buku: 10 judul, 1.412 halaman, satu seri tamat. Semua detail, sinopsis, dan versi terbaru tiap buku ada di rak di atas.</p></article>
+</div></div>
+</section>
+</main>
+
+<footer><div class="footer-inner"><div><a class="logo" href="#atas" style="margin-bottom:10px"><i></i>PRIVATE <span>LIBRARY</span></a><p>Private Library — perpustakaan pribadi khusus buku karya Muhammad Yudya Ananda Hasibuan. 10 buku, sampul &amp; PDF asli, dalam satu rak.</p></div><div><nav><a href="#rak">Rak Buku</a><a href="#seri">Seri Manusia</a><a href="#rak3d">Rak 3D</a><a href="#tentang">Tentang</a></nav><p style="text-align:right">© 2026 Muhammad Yudya Ananda Hasibuan</p></div></div></footer>
+
+<nav class="bottomnav" aria-label="Navigasi bawah"><a href="#rak"><span>▦</span>Rak</a><a href="#seri"><span>☰</span>Seri</a><a href="#rak3d"><span>◆</span>3D</a><a href="#tentang"><span>◎</span>Tentang</a></nav>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="modal-close" id="modalClose" type="button" aria-label="Tutup detail">✕</button><div class="modal-grid"><div class="modal-cover" id="modalCover"></div><div><div class="card-cat" id="modalCat"></div><h2 id="modalTitle"></h2><div class="tagline" id="modalTagline"></div><p class="syn" id="modalSyn"></p><div class="meta" id="modalMeta"></div><div class="read-actions"><button class="btn btn-read" id="modalReadBtn" type="button">📖 Baca PDF</button><a class="btn" id="modalDownloadBtn" href="#" download>⬇ Unduh PDF</a></div><div class="note" id="modalNote" style="margin-top:14px"></div></div></div></div></div>
+
+<div class="pdfviewer" id="pdfViewer" role="dialog" aria-modal="true" aria-label="Penampil PDF buku — Private Library">
+<div class="pdf-top">
+<button class="rbtn" id="pdfBack" type="button">← Kembali ke rak</button>
+<b id="pdfTitle">Buku</b>
+<span class="pdf-meta" id="pdfMeta"></span>
+<span style="flex:1"></span>
+<a class="rbtn" id="pdfDownload" href="#" download>⬇ Unduh PDF</a>
+<button class="rbtn" id="pdfFull" type="button">⛶ Layar penuh</button>
+<button class="rbtn" id="pdfClose" type="button">✕ Tutup</button>
+</div>
+<div class="pdf-body">
+<div class="pdf-loading" id="pdfLoading">Memuat PDF…</div>
+<iframe id="pdfFrame" title="PDF buku" style="display:none"></iframe>
+</div>
+<div class="pdf-foot"><span>PDF tidak tampil di peramban ini?</span><a id="pdfOpenTab" href="#" target="_blank" rel="noopener">Buka PDF di tab baru ↗</a><span>· PDF dimuat hanya saat kamu menekan Baca.</span></div>
+</div>
+
+<script>
+
+var THEMES={
+kata:{accent:"#B9822E",bg:"#F3EEE1",spine:"#0A1A2F",spineText:"#F3EEE1"},
+otak:{accent:"#17736B",bg:"#E9F0EA",spine:"#145A54",spineText:"#F3EEE1"},
+data:{accent:"#2B5EA7",bg:"#EAF0F6",spine:"#16345E",spineText:"#F3EEE1"},
+jiwa:{accent:"#74324E",bg:"#F3E9EC",spine:"#74324E",spineText:"#F3EEE1"},
+waktu:{accent:"#46565E",bg:"#ECEEEC",spine:"#46565E",spineText:"#F3EEE1"},
+hidup:{accent:"#6C5FC0",bg:"#211D47",spine:"#1E1A3D",spineText:"#E9E4FF"},
+kepala:{accent:"#B9822E",bg:"#13243E",spine:"#13243E",spineText:"#F3EEE1"},
+seni:{accent:"#B07E28",bg:"#0A1E33",spine:"#0A1E33",spineText:"#F3EEE1"},
+kendali:{accent:"#D9481F",bg:"#F7EFDA",spine:"#0A1A2F",spineText:"#F3EEE1"},
+benang:{accent:"#B3271E",bg:"#F3EEE1",spine:"#0A1A2F",spineText:"#F3EEE1"}};
+function themeOf(w){return THEMES[w.id]||THEMES.kata;}
+var WORKS=[
+{id:"kata",title:"Kata",full:"Kata — Seri Manusia 1",cat:"seri",catLabel:"Seri Manusia · 01",pages:81,version:"V4",status:"Selesai",statusClass:"done",tagline:"Ada kata yang tidak selesai hanya karena sudah diucapkan.",syn:"Buku pertama Seri Manusia. Tentang kata-kata yang pernah kita ucapkan — dan yang tidak pernah selesai di kepala orang yang mendengarnya. Awal perjalanan Ara, dan awal pertanyaan seri ini: seberapa jauh sebuah kata bisa mengendalikan hidup seseorang?",format:"PDF · DOCX",motif:"kata",titleSize:44,accent:"#C9973F"},
+{id:"otak",title:"Otak",full:"Otak — Seri Manusia 2",cat:"seri",catLabel:"Seri Manusia · 02",pages:76,version:"V4",status:"Selesai",statusClass:"done",tagline:"Ingatanmu digambar ulang setiap kali kamu mengingat.",syn:"Buku kedua Seri Manusia. Tentang ingatan yang tidak pernah utuh: setiap kali kita mengingat, otak menggambarnya ulang. Di sinilah kanon seri dikunci — Ara berusia 8 tahun saat ibunya meninggal, dan luka itu membentuk semua buku berikutnya.",format:"PDF · DOCX",motif:"otak",titleSize:40,accent:"#1F7A72"},
+{id:"data",title:"Data",full:"Data — Seri Manusia 3",cat:"seri",catLabel:"Seri Manusia · 03",pages:191,version:"V4",status:"Selesai",statusClass:"done",tagline:"Ketika hidupmu terbaca sebelum kamu bercerita.",syn:"Buku ketiga Seri Manusia, 12 bab. Platform fiksi Arahku memberi Skor Kesiapan dan diam-diam memilihkan jurusan untuk anak-anak seperti Ara, Bima, dan Laras. Ara ingin Sastra, sistem bilang Psikologi. Di Bab 8, Ara membaca pola Bima tanpa izin — dan retak itu tidak pulih begitu saja.",format:"PDF · DOCX",motif:"data",titleSize:40,accent:"#0B1526"},
+{id:"jiwa",title:"Jiwa",full:"Jiwa — Seri Manusia 4",cat:"seri",catLabel:"Seri Manusia · 04",pages:160,version:"V8",status:"Selesai",statusClass:"done",tagline:"Pulang bukan berarti utuh. Pulang berarti berani tinggal.",syn:"Buku keempat Seri Manusia, 160 halaman A5. Setelah kata, ingatan, dan data, giliran jiwa yang ditanya: apa artinya pulang — bukan pulang yang utuh dan selesai, melainkan berani tinggal dan menghadapi yang belum beres.",format:"PDF · DOCX",motif:"jiwa",titleSize:42,accent:"#6d2a4a"},
+{id:"waktu",title:"Waktu",full:"Waktu — Seri Manusia 5",cat:"seri",catLabel:"Seri Manusia · 05",pages:177,version:"Final",status:"Selesai · Penutup Seri",statusClass:"done",tagline:"Tiga puluh hari lagi.",syn:"Buku kelima dan penutup Seri Manusia, 177 halaman A5. Kalimat sampulnya hanya empat kata: “Tiga puluh hari lagi.” Waktu menutup semua pertanyaan yang dibuka Kata, Otak, Data, dan Jiwa.",format:"PDF · DOCX",motif:"waktu",titleSize:36,accent:"#22314d"},
+{id:"hidup",title:"Untuk Apa Kita Hidup Hari Ini?",full:"Untuk Apa Kita Hidup Hari Ini?",cat:"esai",catLabel:"Esai Reflektif",pages:145,version:"Desain Halaman",status:"Selesai",statusClass:"done",tagline:"Esai reflektif tanpa tokoh fiksi, 10 bab.",syn:"Sepuluh bab esai reflektif untuk pembaca yang sedang mencari arti hidup — ditulis tanpa tokoh fiksi, dengan adegan dan konteks hidup Indonesia yang spesifik. Cinta dan patah hati diselipkan di Bab 5, gagal dan salah jalan di Bab 6.",format:"PDF · DOCX",motif:"hidup",titleSize:20,accent:"#E4573D"},
+{id:"kepala",title:"Kepala Penuh, Hidup Kosong",full:"Kepala Penuh, Hidup Kosong",cat:"esai",catLabel:"Esai · Perhatian & Algoritma",pages:176,version:"Final",status:"Selesai",statusClass:"done",tagline:"Merebut kembali perhatian, pekerjaan, cinta, dan masa depan dari algoritma.",syn:"Esai 12 bab tentang kepala yang penuh notifikasi tapi hidup yang terasa kosong. Tentang merebut kembali perhatian, pekerjaan, cinta, dan masa depan dari algoritma yang setiap hari memilihkan untuk kita.",format:"PDF · DOCX",motif:"kepala",titleSize:18,accent:"#0B1526"},
+{id:"benang",title:"Benang Merah",full:"Benang Merah — Kalau Memang Takdir, Kenapa Harus Menunggu?",cat:"esai",catLabel:"Esai · Red String Theory",pages:161,version:"Final · Hook Diperkuat",status:"Selesai",statusClass:"done",tagline:"Kalau Memang Takdir, Kenapa Harus Menunggu?",syn:"Sebelas bab tentang red string theory: pertemuan lima detik hari ini — papasan sekilas di peron, di antrean kopi, dengan orang yang namanya pun belum kita tahu — ternyata sudah terikat benang merah ke pasangan kita di masa depan. Dari Lima Detik Itu, Benang Sepihak, sampai Mengikat Sendiri. Porosnya satu kalimat: benang merah selalu terlihat dari belakang, tidak pernah dari depan. Takdir mungkin mempertemukan, tapi yang mengikat tetap tangan kita.",format:"PDF · DOCX",motif:"benang",titleSize:20,accent:"#B3271E"},
+{id:"seni",title:"Seni Berkuasa",full:"Seni Berkuasa — 48 Hukum Tak Tertulis",cat:"kajian",catLabel:"Kajian · 48 Hukum Tak Tertulis",pages:200,version:"Versi Bersih",status:"Selesai",statusClass:"done",tagline:"48 hukum tak tertulis tentang kuasa — termasuk 6 hukum khas Indonesia.",syn:"Dua ratus halaman tentang bagaimana kuasa sebenarnya bekerja: 48 hukum tak tertulis, dengan Greene diakui jujur sebagai penantang, dan 6 hukum khas Indonesia menggantikan duplikatnya.",format:"PDF · DOCX",motif:"seni",titleSize:22,accent:"#C9973F"},
+{id:"kendali",title:"Kata yang Mengendalikan",full:"Kata yang Mengendalikan",cat:"segera",catLabel:"Kajian · Retorika & Manipulasi Kata",pages:45,version:"Pilot Bab 3 · 8 · 9",status:"Pilot · Segera",statusClass:"pilot",tagline:"Memahami manipulasi untuk membebaskan diri — bukan manual memanipulasi orang.",syn:"Pilot 45 halaman A5 (Bab 3, 8, dan 9) dari buku tentang retorika, manipulasi kata, dan sikap psikologis, ditulis untuk Gen Z 2026. Garis etisnya jelas: memahami manipulasi supaya bisa membebaskan diri darinya. Draf penuh 12 bab sedang menunggu keputusan berikutnya.",format:"Pilot PDF · DOCX",motif:"kendali",titleSize:17,accent:"#C9973F"}
+];
+function coverHTML(w){
+ return '<img class="cover-img" src="assets/covers/'+w.id+'.jpg" alt="Sampul asli buku '+w.full+'" loading="lazy">';
+}
+document.getElementById('heroFallback').innerHTML='<div style="width:46%">'+coverHTML(WORKS[3])+'</div><div style="width:38%">'+coverHTML(WORKS[0])+'</div>';
+(function(){var items=["KATA","OTAK","DATA","JIWA","WAKTU","UNTUK APA KITA HIDUP HARI INI?","KEPALA PENUH, HIDUP KOSONG","BENANG MERAH","SENI BERKUASA","KATA YANG MENGENDALIKAN"];var html=items.map(function(i){return "<span>"+i+" &nbsp;·</span>";}).join("");document.getElementById('marqueeTrack').innerHTML=html+html;})();
+var shelf=document.getElementById('seriShelf');
+WORKS.filter(function(w){return w.cat==="seri";}).forEach(function(w,idx){var b=document.createElement('button');b.className="seri-item";b.type="button";b.setAttribute('aria-label','Lihat detail '+w.full);b.innerHTML=coverHTML(w)+'<div class="seri-meta">0'+(idx+1)+' '+w.title+'<span>'+w.pages+' halaman · '+w.version+'</span></div>';b.addEventListener('click',function(){openModal(w.id);});shelf.appendChild(b);});
+var shelfBtns=document.getElementById('shelfBtns');
+WORKS.filter(function(w){return w.cat==="seri";}).forEach(function(w){var b=document.createElement('button');b.type="button";b.textContent=w.title;b.style.cssText="background:#F7F0E1;color:#0B1526;border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer";b.addEventListener('click',function(){openModal(w.id);});shelfBtns.appendChild(b);});
+var otherList=document.getElementById('otherList');
+WORKS.filter(function(w){return ["esai","kajian","segera"].indexOf(w.cat)>-1;}).forEach(function(w){var th=themeOf(w);var b=document.createElement('button');b.className="row-item";b.type="button";b.innerHTML='<span class="row-thumb"><img src="assets/covers/'+w.id+'.jpg" alt="Sampul asli buku '+w.full+'" loading="lazy"></span><span><span class="card-cat" style="color:'+th.accent+'">'+w.catLabel+'</span><h3>'+w.title+'</h3><span style="color:var(--muted);font-size:13px;line-height:1.5;display:block;max-width:520px">'+w.tagline+'</span></span><span class="row-arrow">Baca →</span>';b.addEventListener('click',function(){openModal(w.id);});otherList.appendChild(b);});
+var grid=document.getElementById('workGrid'),emptyState=document.getElementById('emptyState'),resultCount=document.getElementById('resultCount'),activeFilter="semua",query="",sortMode="unggulan";
+function render(){var list=WORKS.filter(function(w){var okF=activeFilter==="semua"||w.cat===activeFilter;var q=query.trim().toLowerCase();var okQ=!q||(w.title+" "+w.full+" "+w.catLabel+" "+w.tagline).toLowerCase().indexOf(q)>-1;return okF&&okQ;});if(sortMode==="judul")list=list.slice().sort(function(a,b){return a.title.localeCompare(b.title);});if(sortMode==="halaman")list=list.slice().sort(function(a,b){return (b.pages||0)-(a.pages||0);});grid.innerHTML="";list.forEach(function(w){var card=document.createElement('button');card.className="card";card.type="button";card.setAttribute('aria-label','Lihat detail '+w.full);var th=themeOf(w);card.innerHTML='<span class="card-cover" style="background:'+th.bg+'">'+coverHTML(w)+'</span><span class="card-body"><span class="card-cat" style="color:'+th.accent+'">'+w.catLabel+'</span><h3>'+w.title+'</h3><p>'+w.tagline+'</p><span class="card-foot"><span class="pill '+w.statusClass+'">'+w.status+'</span><span>'+w.pages+' hlm</span><span class="link-arrow">Baca →</span></span></span>';card.addEventListener('click',function(){openModal(w.id);});grid.appendChild(card);});emptyState.classList.toggle('show',list.length===0);resultCount.textContent=list.length===WORKS.length?"Menampilkan semua buku":"Menampilkan "+list.length+" dari "+WORKS.length+" buku";}
+render();
+document.getElementById('filterChips').addEventListener('click',function(e){var btn=e.target.closest('[data-filter]');if(!btn)return;document.querySelectorAll('#filterChips .chip').forEach(function(c){c.classList.remove('active');});btn.classList.add('active');activeFilter=btn.getAttribute('data-filter');render();});
+document.getElementById('searchInput').addEventListener('input',function(e){query=e.target.value;render();if(query.trim()){document.getElementById('rak').scrollIntoView({behavior:'smooth',block:'start'});}});
+document.getElementById('sortSel').addEventListener('change',function(e){sortMode=e.target.value;render();});
+document.getElementById('randomBtn').addEventListener('click',function(){var w=WORKS[Math.floor(Math.random()*WORKS.length)];openModal(w.id);});
+var overlay=document.getElementById('modalOverlay');
+var PDFS={kata:{file:"assets/kata.b64",size:"420 KB"},otak:{file:"assets/otak.b64",size:"670 KB"},data:{file:"assets/data.b64",size:"909 KB"},jiwa:{file:"assets/jiwa.b64",size:"748 KB"},waktu:{file:"assets/waktu.b64",size:"653 KB"},hidup:{file:"assets/hidup.b64",size:"1,1 MB"},kepala:{file:"assets/kepala.b64",size:"538 KB"},seni:{file:"assets/seni.b64",size:"2,1 MB"},kendali:{file:"assets/kendali.b64",size:"766 KB"},benang:{file:"assets/benang.b64",size:"1,6 MB"}};
+var currentModalId=null;
+function openModal(id){var w=WORKS.filter(function(x){return x.id===id;})[0];if(!w)return;currentModalId=id;var mEl=document.querySelector('.modal');var th=themeOf(w);mEl.style.setProperty('--book-accent',th.accent);mEl.style.setProperty('--book-spine',th.spine);document.getElementById('modalCover').style.background=th.bg;document.getElementById('modalCover').style.padding='14px';document.getElementById('modalCover').style.borderRadius='10px';document.getElementById('modalCover').innerHTML=coverHTML(w);document.getElementById('modalCat').textContent=w.catLabel;document.getElementById('modalTitle').textContent=w.full;document.getElementById('modalTagline').textContent="\u201C"+w.tagline+"\u201D";document.getElementById('modalSyn').textContent=w.syn;var info=PDFS[id];var meta=[["Status",w.status],["Versi",w.version],["Halaman",w.pages+" halaman"],["Format","PDF asli"+(info?" · "+info.size:"")],["Penulis","Muhammad Yudya Ananda Hasibuan"]];document.getElementById('modalMeta').innerHTML=meta.map(function(m){return "<div><b>"+m[0]+"</b><span>"+m[1]+"</span></div>";}).join("");document.getElementById('modalNote').textContent="Sampul di atas adalah sampul asli dari halaman pertama PDF buku ini, dan file yang dibuka tombol Baca PDF adalah PDF versi terbaru yang sama persis. Tekan Baca PDF untuk membacanya di sini, atau Unduh PDF untuk menyimpannya.";var dl=document.getElementById('modalDownloadBtn');if(dl&&info){dl.href=info.file;dl.setAttribute('download',info.file.split('/').pop());}overlay.classList.add('open');document.body.style.overflow="hidden";document.getElementById('modalClose').focus();}
+document.getElementById('modalReadBtn').addEventListener('click',function(){if(currentModalId)openPdf(currentModalId);});
+function closeModal(){overlay.classList.remove('open');if(!document.getElementById('pdfViewer').classList.contains('open'))document.body.style.overflow="";}
+document.getElementById('modalClose').addEventListener('click',closeModal);overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal();});document.addEventListener('keydown',function(e){if(e.key==="Escape")closeModal();});
+
+
+/* ===== PENAMPIL PDF ===== */
+var pdfViewer=document.getElementById('pdfViewer'),pdfFrame=document.getElementById('pdfFrame'),pdfLoading=document.getElementById('pdfLoading'),currentPdfId=null;
+function openPdf(id){var info=PDFS[id];if(!info)return;var w=WORKS.filter(function(x){return x.id===id;})[0]||{};currentPdfId=id;closeModal();document.getElementById('pdfTitle').textContent=w.full||id;document.getElementById('pdfMeta').textContent=(w.version?w.version+" · ":"")+(w.pages?w.pages+" halaman · ":"")+"PDF "+info.size;var dl=document.getElementById('pdfDownload');dl.href=info.file;dl.setAttribute('download',info.file.split('/').pop());document.getElementById('pdfOpenTab').href=info.file;pdfLoading.style.display='flex';pdfLoading.textContent='Memuat PDF "'+(w.title||id)+'"\u2026';pdfFrame.style.display='none';pdfViewer.classList.add('open');document.body.style.overflow='hidden';pdfFrame.onload=function(){pdfLoading.style.display='none';pdfFrame.style.display='block';};fetch(info.file).then(function(r){return r.text();}).then(function(b){var bin=atob(b.trim());var arr=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);var url=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));info.blob=url;dl.href=url;dl.setAttribute('download',id+'.pdf');document.getElementById('pdfOpenTab').href=url;pdfFrame.src=url;}).catch(function(){pdfLoading.textContent='PDF gagal dimuat.';});}
+function closePdf(){pdfViewer.classList.remove('open');document.body.style.overflow='';pdfFrame.removeAttribute('src');pdfFrame.style.display='none';pdfLoading.style.display='flex';if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(function(){});}}
+document.getElementById('pdfBack').addEventListener('click',closePdf);
+document.getElementById('pdfClose').addEventListener('click',closePdf);
+document.getElementById('pdfFull').addEventListener('click',function(){try{if(document.fullscreenElement){document.exitFullscreen();}else if(pdfViewer.requestFullscreen){pdfViewer.requestFullscreen();}else{var info=PDFS[currentPdfId];if(info)window.open(info.blob||info.file,'_blank');}}catch(e){var inf=PDFS[currentPdfId];if(inf)window.open(inf.file,'_blank');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pdfViewer.classList.contains('open')&&!document.fullscreenElement)closePdf();});
+
+/* ===== THREE.JS 3D ===== */
+var prefersReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var coverTexCache={};
+function makeCoverTexture(w){
+ if(coverTexCache[w.id])return coverTexCache[w.id];
+ var tex=new THREE.TextureLoader().load('assets/covers/'+w.id+'.jpg');
+ if(tex.colorSpace!==undefined&&THREE.SRGBColorSpace)tex.colorSpace=THREE.SRGBColorSpace;
+ tex.anisotropy=4;coverTexCache[w.id]=tex;return tex;
+}
+function makeSpineTexture(w){
+ var th=themeOf(w);var c=document.createElement('canvas');c.width=128;c.height=712;var x=c.getContext('2d');x.fillStyle=th.spine;x.fillRect(0,0,128,712);x.fillStyle=th.spineText;x.save();x.translate(64,356);x.rotate(-Math.PI/2);x.textAlign='center';x.font='900 42px Georgia, serif';x.fillText(w.title.toUpperCase(),0,14);x.restore();x.fillStyle='#E4572E';x.beginPath();x.arc(64,652,11,0,7);x.fill();x.strokeStyle='#E4572E';x.lineWidth=3;x.beginPath();x.arc(64,652,17,0,7);x.stroke();
+ return new THREE.CanvasTexture(c);
+}
+function createBook(w){
+ var cover=makeCoverTexture(w);var spine=makeSpineTexture(w);
+ var pages=new THREE.MeshStandardMaterial({color:0xf3ead3,roughness:.9});
+ var back=new THREE.MeshStandardMaterial({color:new THREE.Color(themeOf(w).spine),roughness:.8});
+ var front=new THREE.MeshStandardMaterial({map:cover,roughness:.65});
+ var spineMat=new THREE.MeshStandardMaterial({map:spine,roughness:.7});
+ var mats=[pages,spineMat,pages,pages,front,back];
+ var geo=new THREE.BoxGeometry(1.55,2.2,0.22);
+ return new THREE.Mesh(geo,mats);
+}
+function initHero3D(){
+ var wrap=document.getElementById('hero3dWrap');var canvas=document.getElementById('heroCanvas');
+ if(typeof THREE==='undefined'){wrap.classList.add('no-webgl');return;}
+ var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});}catch(e){wrap.classList.add('no-webgl');return;}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
+ var scene=new THREE.Scene();
+ var camera=new THREE.PerspectiveCamera(42,1,0.1,100);camera.position.set(0,0.4,7.2);
+ scene.add(new THREE.AmbientLight(0xfff2d0,0.75));
+ var key=new THREE.DirectionalLight(0xffe1a0,1.4);key.position.set(3,5,4);scene.add(key);
+ var teal=new THREE.PointLight(0x1F7A72,18,12);teal.position.set(-4,-1,3);scene.add(teal);
+ var coral=new THREE.PointLight(0xE4573D,8,10);coral.position.set(3,-2,2);scene.add(coral);
+ var group=new THREE.Group();scene.add(group);
+ var seri=WORKS.filter(function(w){return w.cat==='seri';});
+ var books=[];
+ seri.forEach(function(w,i){var m=createBook(w);var ang=(i/seri.length)*Math.PI*2;m.position.set(Math.cos(ang)*1.95,Math.sin(ang*2)*0.35,Math.sin(ang)*0.9);m.rotation.set(-0.12,ang*0.35, (i%2?0.08:-0.08));m.userData={baseY:m.position.y,phase:i*1.27,baseRotY:m.rotation.y};group.add(m);books.push(m);});
+ // partikel emas halus
+ var pGeo=new THREE.BufferGeometry();var pos=[];for(var i=0;i<90;i++){pos.push((Math.random()-0.5)*7,(Math.random()-0.5)*4.5,(Math.random()-0.5)*2);}pGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));var pts=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xE3B65C,size:0.045,transparent:true,opacity:0.8}));scene.add(pts);
+ var targetRX=0,targetRY=0,curRX=0,curRY=0;
+ function onPointer(e){var r=wrap.getBoundingClientRect();var px=((e.clientX-r.left)/r.width-0.5);var py=((e.clientY-r.top)/r.height-0.5);targetRY=px*0.7;targetRX=py*0.45;}
+ wrap.addEventListener('pointermove',onPointer);
+ function resize(){var w=wrap.clientWidth,h=wrap.clientHeight||460;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ resize();window.addEventListener('resize',resize);
+ var visible=true;new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:0.05}).observe(wrap);
+ var t0=performance.now();
+ function loop(now){requestAnimationFrame(loop);if(!visible)return;var t=(now-t0)/1000;curRX+=(targetRX-curRX)*0.05;curRY+=(targetRY-curRY)*0.05;group.rotation.x=curRX;group.rotation.y=curRY+(prefersReduced?0:t*0.07);if(!prefersReduced){books.forEach(function(m){m.position.y=m.userData.baseY+Math.sin(t*0.9+m.userData.phase)*0.12;m.rotation.y=m.userData.baseRotY+Math.sin(t*0.6+m.userData.phase)*0.14;});pts.rotation.y=t*0.02;}renderer.render(scene,camera);}
+ requestAnimationFrame(loop);
+}
+function initShelf3D(){
+ var wrap=document.getElementById('shelf3dWrap');var canvas=document.getElementById('shelfCanvas');
+ if(typeof THREE==='undefined'){wrap.classList.add('no-webgl');return;}
+ var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});}catch(e){wrap.classList.add('no-webgl');return;}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.setClearColor(0x0B1526,1);
+ var scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0B1526,9,16);
+ var camera=new THREE.PerspectiveCamera(40,1,0.1,100);camera.position.set(0,1.1,7.4);camera.lookAt(0,0.4,0);
+ scene.add(new THREE.AmbientLight(0xfff2d0,0.65));
+ var gold=new THREE.DirectionalLight(0xE3B65C,1.5);gold.position.set(2,6,4);scene.add(gold);
+ var teal=new THREE.PointLight(0x2AA198,20,12);teal.position.set(-4,2,3);scene.add(teal);
+ var group=new THREE.Group();scene.add(group);
+ // lantai rak
+ var floor=new THREE.Mesh(new THREE.BoxGeometry(6.6,0.18,1.6),new THREE.MeshStandardMaterial({color:0xC9973F,roughness:.6}));floor.position.y=-1.22;group.add(floor);
+ var back=new THREE.Mesh(new THREE.BoxGeometry(6.6,3.2,0.12),new THREE.MeshStandardMaterial({color:0x12233d,roughness:.9}));back.position.set(0,0.35,-0.85);group.add(back);
+ var seri=WORKS.filter(function(w){return w.cat==='seri';});
+ seri.forEach(function(w,i){var m=createBook(w);m.scale.set(0.92,0.92,0.92);m.position.set(-2.55+i*1.28, -0.05, 0);m.rotation.y=-0.08;group.add(m);});
+ var targetRotY=-0.15,curRotY=-0.15,dragging=false,lastX=0,vel=0;
+ canvas.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId);});
+ canvas.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX;lastX=e.clientX;targetRotY+=dx*0.008;vel=dx*0.008;});
+ function endDrag(){dragging=false;}canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+ function resize(){var w=wrap.clientWidth,h=canvas.clientHeight||420;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ resize();window.addEventListener('resize',resize);
+ var visible=true;new IntersectionObserver(function(en){visible=en[0].isIntersecting;},{threshold:0.05}).observe(wrap);
+ function loop(){requestAnimationFrame(loop);if(!visible)return;if(!dragging){targetRotY+=vel;vel*=0.94;if(!prefersReduced)targetRotY+=0.0012;}targetRotY=Math.max(-0.9,Math.min(0.9,targetRotY));curRotY+=(targetRotY-curRotY)*0.08;group.rotation.y=curRotY;renderer.render(scene,camera);}
+ loop();
+}
+try{initHero3D();}catch(e){document.getElementById('hero3dWrap').classList.add('no-webgl');}
+try{initShelf3D();}catch(e){document.getElementById('shelf3dWrap').classList.add('no-webgl');}
+</script>
+</body>
+</html>
